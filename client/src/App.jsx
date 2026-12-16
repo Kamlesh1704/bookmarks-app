@@ -23,6 +23,19 @@ export default function App() {
     setBookmarks((prev) => prev.filter((b) => b.id !== id));
   }
 
+  function formatDate(dateString) {
+    try {
+      const date = new Date(dateString + 'Z'); // Treat as UTC
+      return date.toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+      });
+    } catch {
+      return '';
+    }
+  }
+
   return (
     <main className="container">
       <h1>Bookmarks</h1>
@@ -37,6 +50,9 @@ export default function App() {
             <a href={b.url} target="_blank" rel="noreferrer">
               {b.title}
             </a>
+            {b.created_at && (
+              <p className="date">Added {formatDate(b.created_at)}</p>
+            )}
             <button type="button" onClick={() => handleRemove(b.id)}>
               Delete
             </button>
