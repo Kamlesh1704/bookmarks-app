@@ -26,7 +26,8 @@ export default function App() {
   function formatDate(dateString) {
     if (!dateString) return '';
     try {
-      const date = new Date(`${dateString}Z`); // Append 'Z' to treat string as UTC
+      const sanitizedDate = dateString.replace(/[^\dT:+-]/g, ''); // Sanitize the date input
+      const date = new Date(sanitizedDate); // Treat string as UTC
       return date.toLocaleDateString();
     } catch {
       return '';
