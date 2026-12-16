@@ -25,7 +25,7 @@ export default function App() {
 
   function formatDate(dateString) {
     try {
-      const date = new Date(dateString + 'Z'); // Treat as UTC
+      const date = new Date(dateString); // Treat as UTC
       return date.toLocaleDateString(undefined, {
         year: 'numeric',
         month: 'short',
