@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { addBookmark, fetchBookmarks, removeBookmark } from './api.js';
+import { formatAddedDate } from './format.js';
 
 export default function App() {
   const [bookmarks, setBookmarks] = useState([]);
@@ -32,16 +33,25 @@ export default function App() {
         <button type="submit">Add</button>
       </form>
       <ul className="list">
-        {bookmarks.map((b) => (
-          <li key={b.id}>
-            <a href={b.url} target="_blank" rel="noreferrer">
-              {b.title}
-            </a>
-            <button type="button" onClick={() => handleRemove(b.id)}>
-              Delete
-            </button>
-          </li>
-        ))}
+        {bookmarks.map((b) => {
+          const addedDate = formatAddedDate(b.created_at);
+          const isoDate = b.created_at.includes(' ') ? new Date(b.created_at.replace(' ', 'T') + 'Z').toISOString() : new Date(b.created_at).toISOString();
+          return (
+            <li key={b.id}>
+              <a href={b.url} target="_blank" rel="noreferrer">
+                {b.title}
+              </a>
+              {addedDate && (
+                <time dateTime={isoDate} title={b.created_at}>
+                  {addedDate}
+                </time>
+              )}
+              <button type="button" onClick={() => handleRemove(b.id)}>
+                Delete
+              </button>
+            </li>
+          );
+        })}
       </ul>
       {bookmarks.length === 0 && <p className="empty">No bookmarks yet.</p>}
     </main>
