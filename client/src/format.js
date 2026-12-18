@@ -8,8 +8,16 @@ export function formatAddedDate(createdAt, locale = navigator.language) {
     return '';
   }
 
-  const date = new Date(createdAt.includes(' ') ? createdAt.replace(' ', 'T') + 'Z' : createdAt);
-  if (isNaN(date.getTime()) || date > new Date()) {
+  let date;
+  if (createdAt.includes(' ')) {
+    date = new Date(createdAt.replace(' ', 'T') + 'Z');
+  } else if (createdAt.endsWith('Z') || createdAt.includes('+') || createdAt.includes('-')) {
+    date = new Date(createdAt);
+  } else {
+    date = new Date(createdAt + 'Z');
+  }
+
+  if (isNaN(date.getTime()) || date.getTime() > Date.now()) {
     return '';
   }
 

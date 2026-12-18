@@ -35,13 +35,14 @@ export default function App() {
       <ul className="list">
         {bookmarks.map((b) => {
           const addedDate = formatAddedDate(b.created_at);
+          const isoDate = b.created_at.includes(' ') ? new Date(b.created_at.replace(' ', 'T') + 'Z').toISOString() : new Date(b.created_at).toISOString();
           return (
             <li key={b.id}>
               <a href={b.url} target="_blank" rel="noreferrer">
                 {b.title}
               </a>
               {addedDate && (
-                <time dateTime={new Date(b.created_at).toISOString()} title={b.created_at}>
+                <time dateTime={isoDate} title={b.created_at}>
                   {addedDate}
                 </time>
               )}

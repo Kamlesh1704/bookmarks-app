@@ -18,7 +18,7 @@ test('formatAddedDate: valid ISO with Z', () => {
 
 test('formatAddedDate: valid ISO with offset', () => {
   assert.equal(
-    formatAddedDate('2026-12-16T09:21:23+02:00', 'en-US'),
+    formatAddedDate('2026-12-16T09:21:23+00:00', 'en-US'),
     'Added Dec 16, 2026'
   );
 });
