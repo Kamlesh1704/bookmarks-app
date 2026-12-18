@@ -33,7 +33,7 @@ export default function App() {
       </form>
       <ul className="list">
         {bookmarks.map((b) => {
-          const addedDate = b.created_at ? new Date(b.created_at).toLocaleDateString() : '';
+          const addedDate = b.created_at && !isNaN(Date.parse(b.created_at)) ? new Date(b.created_at).toLocaleDateString() : '';
           return (
             <li key={b.id}>
               <a href={b.url} target="_blank" rel="noreferrer">
