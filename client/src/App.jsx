@@ -37,6 +37,9 @@ export default function App() {
             <a href={b.url} target="_blank" rel="noreferrer">
               {b.title}
             </a>
+            {b.created_at && !isNaN(Date.parse(b.created_at)) && (
+              <p>Added {new Date(b.created_at).toLocaleDateString()}</p>
+            )}
             <button type="button" onClick={() => handleRemove(b.id)}>
               Delete
             </button>
