@@ -15,7 +15,12 @@ export default defineConfig([
     files: ['client/**/*.{js,jsx}'],
     extends: [js.configs.recommended, reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
     languageOptions: {
-      globals: globals.browser,
+      globals: {
+        ...globals.browser,
+        describe: 'readonly',
+        test: 'readonly',
+        expect: 'readonly',
+      },
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },

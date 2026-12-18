@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { addBookmark, fetchBookmarks, removeBookmark } from './api.js';
+import { formatAddedDate } from './format.js';
 
 export default function App() {
   const [bookmarks, setBookmarks] = useState([]);
@@ -37,6 +38,9 @@ export default function App() {
             <a href={b.url} target="_blank" rel="noreferrer">
               {b.title}
             </a>
+            <div className="added-date" title={b.created_at}>
+              {formatAddedDate(b.created_at)}
+            </div>
             <button type="button" onClick={() => handleRemove(b.id)}>
               Delete
             </button>
