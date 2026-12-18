@@ -32,16 +32,20 @@ export default function App() {
         <button type="submit">Add</button>
       </form>
       <ul className="list">
-        {bookmarks.map((b) => (
-          <li key={b.id}>
-            <a href={b.url} target="_blank" rel="noreferrer">
-              {b.title}
-            </a>
-            <button type="button" onClick={() => handleRemove(b.id)}>
-              Delete
-            </button>
-          </li>
-        ))}
+        {bookmarks.map((b) => {
+          const addedDate = b.created_at ? new Date(b.created_at).toLocaleDateString() : '';
+          return (
+            <li key={b.id}>
+              <a href={b.url} target="_blank" rel="noreferrer">
+                {b.title}
+              </a>
+              {addedDate && <div className="added-date">Added {addedDate}</div>}
+              <button type="button" onClick={() => handleRemove(b.id)}>
+                Delete
+              </button>
+            </li>
+          );
+        })}
       </ul>
       {bookmarks.length === 0 && <p className="empty">No bookmarks yet.</p>}
     </main>
